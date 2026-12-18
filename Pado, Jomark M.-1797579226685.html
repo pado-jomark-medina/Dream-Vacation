@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Vacation — Kyoto, Japan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #1f2933;
+      background-color: #f4f7f9;
+    }
+
+    /* Header & Navigation (Non-semantic div layout) */
+    .header-wrapper {
+      background-color: #0f2c4c;
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: #e07a5f;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+    }
+
+    .site-subtitle {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .nav-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: background-color 0.25s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #e07a5f;
+    }
+
+    /* Sections */
+    .section-box {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-heading {
+      font-size: 28px;
+      color: #0f2c4c;
+      margin-bottom: 12px;
+      border-left: 5px solid #e07a5f;
+      padding-left: 14px;
+    }
+
+    .section-lead {
+      color: #52606d;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    /* Home Section */
+    .hero-panel {
+      background: linear-gradient(rgba(15, 44, 76, 0.72), rgba(15, 44, 76, 0.72)),
+        url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1400&q=80")
+          center/cover no-repeat;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 72px 36px;
+      text-align: center;
+    }
+
+    .hero-welcome {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #f4a261;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .hero-intro {
+      max-width: 680px;
+      margin: 0 auto 24px auto;
+      font-size: 16px;
+      color: #e2e8f0;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: #e07a5f;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: #c86449;
+      transform: translateY(-2px);
+    }
+
+    /* About Section */
+    .about-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 44, 76, 0.06);
+    }
+
+    .about-paragraph {
+      margin-bottom: 18px;
+      color: #334e68;
+      font-size: 16px;
+    }
+
+    .about-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 44, 76, 0.07);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(15, 44, 76, 0.14);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.05);
+    }
+
+    .img-frame {
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f2c4c;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 680px;
+      box-shadow: 0 4px 16px rgba(15, 44, 76, 0.06);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f2c4c;
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: 2px solid #e07a5f;
+      border-color: #e07a5f;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      background-color: #0f2c4c;
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background-color: #1b4472;
+    }
+
+    .btn-reset {
+      background-color: #e2e8f0;
+      color: #1f2933;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background-color: #cbd5e1;
+    }
+
+    /* Footer */
+    .footer-wrapper {
+      background-color: #0f2c4c;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 32px;
+      font-size: 14px;
+    }
+
+    .footer-line {
+      margin-bottom: 6px;
+    }
+
+    .footer-line:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <div class="header-wrapper">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="logo-badge">DV</div>
+        <div>
+          <div class="site-title">DreamEscapes</div>
+          <div class="site-subtitle">My Dream Vacation Guide</div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Section -->
+  <div id="home" class="section-box">
+    <div class="hero-panel">
+      <div class="hero-welcome">Welcome to My Dream Destination</div>
+      <div class="hero-title">Kyoto, Japan</div>
+      <div class="hero-intro">
+        A peaceful blend of centuries-old shrines, bamboo groves, lantern-lit alleys, and calm
+        morning air—my top dream vacation spot to unplug and recharge.
+      </div>
+      <a class="hero-cta" href="#gallery">Explore Gallery</a>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div id="about" class="section-box">
+    <div class="section-heading">About Kyoto</div>
+    <div class="section-lead">Location, history, and why it tops my travel wishlist.</div>
+
+    <div class="about-card">
+      <div class="about-paragraph">
+        <strong>Location:</strong> Kyoto is located in the Kansai region on the island of Honshu in
+        Japan, nestled within a scenic valley surrounded by forested mountains and crossed by the
+        Kamo River. Its compact layout makes it easy to explore by train, bicycle, or on foot.
+      </div>
+      <div class="about-paragraph">
+        <strong>History:</strong> Founded in 794 CE as Heian-kyo, Kyoto served as Japan's imperial
+        capital for over a millennium. Because it was spared much of the large-scale destruction of
+        World War II, the city preserves thousands of Buddhist temples, Shinto shrines, traditional
+        wooden machiya houses, and classic gardens.
+      </div>
+      <div class="about-paragraph">
+        <strong>Why I Like It:</strong> What draws me most to Kyoto is the contrast between quiet
+        tradition and everyday comfort. Walking under torii gates at sunrise, tasting warm matcha
+        after a long walk, and seeing seasonal shifts in one city make it the kind of trip that
+        feels both restorative and unforgettable.
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Section -->
+  <div id="gallery" class="section-box">
+    <div class="section-heading">Gallery</div>
+    <div class="section-lead">Six snapshots of the places I want to visit in Kyoto.</div>
+
+    <div class="gallery-grid">
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=900&q=80"
+            alt="Fushimi Inari Shrine Torii Gates"
+          />
+        </div>
+        <div class="gallery-caption">Fushimi Inari Shrine Torii Gates</div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80"
+            alt="Arashiyama Bamboo Grove"
+          />
+        </div>
+        <div class="gallery-caption">Arashiyama Bamboo Grove</div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80"
+            alt="Gion Lantern Streets at Dusk"
+          />
+        </div>
+        <div class="gallery-caption">Gion Streets at Dusk</div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1624253321171-1be533be9027?auto=format&fit=crop&w=900&q=80"
+            alt="Kinkaku-ji Golden Pavilion"
+          />
+        </div>
+        <div class="gallery-caption">Kinkaku-ji (Golden Pavilion)</div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80"
+            alt="Traditional Pagoda View"
+          />
+        </div>
+        <div class="gallery-caption">Yasaka Pagoda Overlook</div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="img-frame">
+          <img
+            class="gallery-img"
+            src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80"
+            alt="Spring Blossoms by the Canal"
+          />
+        </div>
+        <div class="gallery-caption">Philosopher's Path in Spring</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="section-box">
+    <div class="section-heading">Contact</div>
+    <div class="section-lead">Have travel tips or recommendations for Kyoto? Send a note.</div>
+
+    <div class="contact-card">
+      <form action="#" method="post">
+        <div class="form-group">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea
+            class="form-textarea"
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Share your dream spot or itinerary ideas..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-submit" type="submit">Submit</button>
+          <button class="btn-reset" type="reset">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-wrapper">
+    <div class="footer-line"><strong>Jomark Medina Pado</strong> — BSCS (CCS114)</div>
+    <div class="footer-line">&copy; 2026 DreamEscapes. All rights reserved.</div>
+  </div>
+
+</body>
+</html>
